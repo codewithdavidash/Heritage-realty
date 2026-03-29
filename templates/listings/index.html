@@ -1,0 +1,523 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %} | Estate Heritage | Global Acquisition Collective{% endblock %}
+
+{% block content %}
+<main class="bg-h-pearl overflow-x-hidden selection:bg-h-gold selection:text-white">
+
+    <section class="relative min-h-screen flex items-center pt-32 pb-20">
+        <div class="absolute right-0 top-0 w-1/2 h-full bg-h-stone/10 hidden lg:block border-l border-h-gold/10 -skew-x-12 translate-x-24 transition-transform duration-1000"></div>
+        <div class="absolute left-10 top-1/4 w-[1px] h-64 bg-gradient-to-b from-transparent via-h-gold/30 to-transparent"></div>
+        
+        <div class="max-w-[1800px] mx-auto w-full px-8 lg:px-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
+                
+                <div class="lg:col-span-5 space-y-12 animate__animated animate__fadeIn">
+                    <div class="inline-flex items-center gap-6">
+                        <span class="w-12 h-[1px] bg-h-gold"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.6em] text-h-gold-dark">Est. 1994 • Private Collective</span>
+                    </div>
+
+                    <h1 class="text-7xl md:text-[8.5rem] font-serif text-h-burgundy leading-[0.8] tracking-tighter">
+                        Estate <br> 
+                        <span class="italic font-normal text-h-gold block ml-12 md:ml-24">Heritage.</span>
+                    </h1>
+
+                    <div class="relative pl-12 md:pl-20 border-l border-h-gold/20 py-4">
+                        <p class="text-xl font-light text-h-obsidian/70 max-w-sm leading-relaxed italic">
+                            A private collective dedicated to the acquisition of <span class="text-h-burgundy font-normal border-b border-h-burgundy/20">generational assets</span> across four continents.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-10 pt-8 pl-12 md:pl-20">
+                        <a href="{% url 'listings:listings' %}" class="btn-atelier group flex items-center gap-4">
+                            Explore Registry
+                            <i class="fa-solid fa-arrow-right-long text-[10px] group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                        <div class="flex flex-col justify-center border-l border-h-gold/20 pl-10">
+                            <span class="text-[8px] uppercase tracking-[0.4em] text-h-gold font-bold mb-1">Global HQ</span>
+                            <span class="text-[10px] text-h-obsidian/40 uppercase tracking-widest font-semibold">Mayfair, London</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 relative group">
+                    <div class="relative z-10 aspect-[16/10] overflow-hidden border-[15px] md:border-[25px] border-white shadow-[0_80px_100px_-30px_rgba(0,0,0,0.15)]">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=90" 
+                             alt="Luxury Estate"
+                             class="w-full h-full object-cover transition-all duration-[5s] scale-110 group-hover:scale-100 grayscale-[20%] group-hover:grayscale-0">
+                        
+                        <div class="absolute inset-0 bg-h-burgundy/5 group-hover:bg-transparent transition-colors duration-1000"></div>
+
+                        <div class="absolute top-8 left-8 flex flex-col gap-2">
+                            <div class="bg-h-obsidian/90 backdrop-blur-md px-4 py-2 border-l-2 border-h-gold text-[8px] text-white tracking-[0.3em] uppercase">
+                                Lat: 43.7384° N | Lon: 7.4246° E
+                            </div>
+                            <div class="bg-white/95 backdrop-blur-md px-4 py-1 text-[7px] text-h-gold-dark tracking-[0.2em] uppercase font-bold">
+                                Featured Asset: #MC-0992
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -top-12 -right-12 w-64 h-64 border border-h-gold/20 -z-10 animate-subtle-float"></div>
+                    <div class="absolute -bottom-12 -left-12 w-80 h-40 bg-h-gold/5 -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-h-burgundy py-6 overflow-hidden border-y border-h-gold/20">
+        <div class="flex whitespace-nowrap animate-marquee">
+            {% for i in "12345678" %}
+            <div class="flex items-center gap-12 px-12 text-white/40 font-bold uppercase tracking-[0.5em] text-[10px]">
+                <span>London: <span class="text-h-gold">+4.2%</span></span>
+                <span class="w-2 h-2 rounded-full bg-h-gold/30"></span>
+                <span>Monaco: <span class="text-h-gold">+1.8%</span></span>
+                <span class="w-2 h-2 rounded-full bg-h-gold/30"></span>
+                <span>New York: <span class="text-h-gold">+2.4%</span></span>
+                <span class="w-2 h-2 rounded-full bg-h-gold/30"></span>
+                <span>Paris: <span class="text-h-gold">+3.1%</span></span>
+                <span class="w-2 h-2 rounded-full bg-h-gold/30"></span>
+                <span>Dubai: <span class="text-h-gold">+5.7%</span></span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <section class="py-24 bg-white border-y border-h-gold/10">
+        <div class="max-w-[1800px] mx-auto px-8 lg:px-20">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="space-y-4 group cursor-default" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-[9px] text-h-gold font-bold tracking-[0.5em] uppercase border-b border-h-gold/10 pb-4 group-hover:border-h-gold transition-all duration-700">Portfolio Value</div>
+                    <div class="text-4xl lg:text-5xl font-serif text-h-burgundy tracking-tighter">$4.27<span class="text-sm italic text-h-gold ml-1 font-sans font-light">Bn</span></div>
+                </div>
+                <div class="space-y-4 group cursor-default" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-[9px] text-h-gold font-bold tracking-[0.5em] uppercase border-b border-h-gold/10 pb-4 group-hover:border-h-gold transition-all duration-700">Global Assets</div>
+                    <div class="text-4xl lg:text-5xl font-serif text-h-burgundy tracking-tighter">142<span class="text-sm italic text-h-gold ml-1 font-sans font-light">Units</span></div>
+                </div>
+                <div class="space-y-4 group cursor-default" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-[9px] text-h-gold font-bold tracking-[0.5em] uppercase border-b border-h-gold/10 pb-4 group-hover:border-h-gold transition-all duration-700">Capital Cities</div>
+                    <div class="text-4xl lg:text-5xl font-serif text-h-burgundy tracking-tighter">12<span class="text-sm italic text-h-gold ml-1 font-sans font-light">Desks</span></div>
+                </div>
+                <div class="space-y-4 group cursor-default" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-[9px] text-h-gold font-bold tracking-[0.5em] uppercase border-b border-h-gold/10 pb-4 group-hover:border-h-gold transition-all duration-700">Discretion Rate</div>
+                    <div class="text-4xl lg:text-5xl font-serif text-h-burgundy tracking-tighter">100<span class="text-sm italic text-h-gold ml-1 font-sans font-light">%</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-h-pearl relative overflow-hidden">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="bg-white p-12 md:p-20 shadow-[0_100px_150px_-50px_rgba(0,0,0,0.12)] border border-h-gold/10 relative">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-h-gold/5 flex items-center justify-center border-b border-l border-h-gold/10">
+                    <i class="fa-solid fa-compass text-h-gold/20 text-4xl"></i>
+                </div>
+
+                <div class="max-w-2xl space-y-8 mb-16">
+                    <h2 class="text-[10px] text-h-gold font-bold uppercase tracking-[0.8em]">Bespoke Search</h2>
+                    <h3 class="text-5xl font-serif text-h-burgundy leading-none">Refine your <br><span class="italic text-h-gold">acquisition mandate.</span></h3>
+                </div>
+
+                <form action="{% url 'listings:search' %}" class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                    <div class="space-y-4">
+                        <label class="block text-[8px] uppercase tracking-widest text-h-obsidian/40 font-bold">Jurisdiction</label>
+                        <select name="city" class="w-full bg-transparent border-b border-h-gold/20 py-4 outline-none text-h-obsidian font-serif italic text-xl focus:border-h-gold transition-colors appearance-none">
+                            <option value="">All Regions</option>
+                            {% for key,value in state_choices.items %}
+                                <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="block text-[8px] uppercase tracking-widest text-h-obsidian/40 font-bold">Asset Type</label>
+                        <select name="bedrooms" class="w-full bg-transparent border-b border-h-gold/20 py-4 outline-none text-h-obsidian font-serif italic text-xl focus:border-h-gold transition-colors appearance-none">
+                            <option value="">Legacy Grade</option>
+                            {% for key,value in bedroom_choices.items %}
+                                <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="block text-[8px] uppercase tracking-widest text-h-obsidian/40 font-bold">Capital Outlay</label>
+                        <select name="price" class="w-full bg-transparent border-b border-h-gold/20 py-4 outline-none text-h-obsidian font-serif italic text-xl focus:border-h-gold transition-colors appearance-none">
+                            <option value="">Market Value</option>
+                            {% for key,value in price_choices.items %}
+                                <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full py-6 bg-h-burgundy text-white font-bold uppercase tracking-[0.4em] text-[10px] hover:bg-h-gold transition-all duration-700 shadow-xl group">
+                            Scan Registry 
+                            <i class="fa-solid fa-chevron-right ml-4 group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-48 relative">
+        <div class="max-w-[1400px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
+            <div class="relative order-2 lg:order-1">
+                <div class="aspect-[4/5] overflow-hidden border border-h-gold/10">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" 
+                         class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-[3s]" alt="Manifesto Image">
+                </div>
+                <div class="absolute -bottom-12 -right-12 bg-h-burgundy p-12 text-white space-y-4 hidden md:block">
+                    <h5 class="font-serif italic text-3xl">Legacy Vetted.</h5>
+                    <p class="text-[9px] uppercase tracking-widest leading-loose opacity-60">Every property in the collective is chosen for its architectural permanence and future sovereignty.</p>
+                </div>
+            </div>
+            
+            <div class="space-y-12 order-1 lg:order-2">
+                <div class="space-y-4">
+                    <span class="text-h-gold text-[10px] tracking-[0.6em] uppercase font-bold">The Manifesto</span>
+                    <h2 class="text-5xl lg:text-7xl font-serif italic text-h-burgundy leading-tight">Preserving <br><span class="not-italic text-h-obsidian">Wealth Architecture.</span></h2>
+                </div>
+                
+                <div class="space-y-8 text-h-obsidian/60 font-light text-lg leading-relaxed italic border-l-2 border-h-gold/20 pl-12">
+                    <p>“Real estate is not a transaction; it is the physical manifestation of a family's historical trajectory. We do not sell square footage; we facilitate the transfer of legacy.”</p>
+                    <div class="pt-4">
+                        <span class="block text-h-burgundy font-bold uppercase tracking-widest text-[10px] not-italic">— Alistair Thorne, Founding Partner</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-12 pt-8">
+                    <div class="space-y-4">
+                        <h6 class="text-h-gold font-bold uppercase tracking-widest text-[9px]">Sovereign Control</h6>
+                        <p class="text-xs text-h-obsidian/40 leading-relaxed uppercase tracking-wider">Complete privacy throughout the acquisition lifecycle.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <h6 class="text-h-gold font-bold uppercase tracking-widest text-[9px]">Asset Security</h6>
+                        <p class="text-xs text-h-obsidian/40 leading-relaxed uppercase tracking-wider">Rigorous multi-point verification for every unit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="collection" class="py-40 bg-h-stone/5">
+        <div class="max-w-[1800px] mx-auto px-8 lg:px-20">
+            
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-32 gap-12">
+                <div class="max-w-3xl space-y-8">
+                    <h2 class="text-h-gold text-[10px] tracking-[0.6em] uppercase font-bold">The 2026 Collection</h2>
+                    <h3 class="text-5xl md:text-7xl text-h-burgundy font-serif leading-none italic">Properties of <br><span class="not-italic text-h-obsidian">Historical Significance.</span></h3>
+                    <p class="text-h-obsidian/40 max-w-lg font-light leading-relaxed">Each asset in our verified portfolio undergoes a rigorous vetting process involving architectural integrity and investment yield analysis.</p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="{% url 'listings:listings' %}" class="btn-atelier bg-h-burgundy text-white hover:bg-h-gold">
+                        View Entire Registry
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-16 gap-y-40">
+                {% if listings %}
+                    {% for listing in listings %}
+                    <div class="{% if forloop.counter|divisibleby:3 %}lg:col-span-8{% else %}lg:col-span-4{% endif %} group" data-aos="fade-up">
+                        <div class="relative overflow-hidden bg-white p-6 shadow-sm border border-h-gold/5 transition-all duration-1000 group-hover:shadow-2xl">
+                            
+                            <div class="{% if forloop.counter|divisibleby:3 %}aspect-[21/9]{% else %}aspect-[3/4]{% endif %} overflow-hidden relative">
+                                <a href="{% url 'listings:asset_detail' listing.id %}">
+                                    <img src="{{ listing.photo_main.url }}" 
+                                         class="w-full h-full object-cover transition-transform duration-[4s] group-hover:scale-110">
+                                    
+                                    <div class="absolute inset-0 bg-h-obsidian/20 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 flex items-center justify-center">
+                                        <span class="text-white text-[10px] uppercase tracking-[0.5em] border border-white/30 px-6 py-3 backdrop-blur-sm">View Archive</span>
+                                    </div>
+                                </a>
+                                
+                                <div class="absolute top-6 right-6">
+                                    <span class="bg-white/95 px-6 py-2 text-[8px] font-bold uppercase tracking-[0.3em] text-h-burgundy shadow-sm">
+                                        Verified Asset
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-12 space-y-6">
+                                <div class="flex justify-between items-baseline border-b border-h-gold/10 pb-6">
+                                    <h4 class="text-3xl font-serif italic text-h-burgundy group-hover:text-h-gold transition-colors duration-700">
+                                        <a href="{% url 'listings:asset_detail' listing.id %}">{{ listing.title }}</a>
+                                    </h4>
+                                    <p class="text-xl font-light text-h-obsidian tracking-tighter">${{ listing.price|intcomma }}</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-12 gap-y-4 text-[9px] font-bold uppercase tracking-[0.4em] text-h-obsidian/40">
+                                    <span class="flex items-center"><i class="fa-solid fa-location-dot mr-3 text-h-gold/60"></i> {{ listing.city }}</span>
+                                    <span>{{ listing.bedrooms }} BD</span>
+                                    <span>{{ listing.sqft|intcomma }} SQFT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-12 text-center py-20">
+                        <p class="font-serif italic text-h-burgundy text-2xl">Curating the next selection...</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="py-48 bg-h-obsidian text-white">
+        <div class="max-w-[1200px] mx-auto px-8">
+            <div class="text-center mb-32 space-y-4">
+                <h2 class="text-h-gold text-[10px] tracking-[0.8em] uppercase font-bold">The Heritage Path</h2>
+                <h3 class="text-5xl font-serif">Historical Performance.</h3>
+            </div>
+
+            <div class="space-y-0">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-20 relative">
+                    <div class="absolute left-1/2 -translate-x-1/2 w-[1px] h-full bg-h-gold/10 hidden md:block"></div>
+                    
+                    <div class="text-right space-y-6 pr-12 md:pr-24 pb-32">
+                        <span class="text-h-gold font-serif text-3xl italic">1994</span>
+                        <h4 class="text-xl font-bold uppercase tracking-widest">Inception</h4>
+                        <p class="text-h-pearl/30 text-[11px] leading-relaxed uppercase tracking-wider">The Mayfair Desk opens, focusing exclusively on ultra-discreet London acquisitions.</p>
+                    </div>
+                    <div class="hidden md:block pt-12"></div>
+                    
+                    <div class="hidden md:block"></div>
+                    <div class="space-y-6 pl-12 md:pl-24 pb-32">
+                        <span class="text-h-gold font-serif text-3xl italic">2008</span>
+                        <h4 class="text-xl font-bold uppercase tracking-widest">Capital Diversification</h4>
+                        <p class="text-h-pearl/30 text-[11px] leading-relaxed uppercase tracking-wider">Successfully navigating market pivots to secure generational assets in New York and Paris.</p>
+                    </div>
+
+                    <div class="text-right space-y-6 pr-12 md:pr-24 pb-32">
+                        <span class="text-h-gold font-serif text-3xl italic">2026</span>
+                        <h4 class="text-xl font-bold uppercase tracking-widest">Sovereign Web</h4>
+                        <p class="text-h-pearl/30 text-[11px] leading-relaxed uppercase tracking-wider">Integrating blockchain provenance for every asset in our private collective.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-40 bg-white">
+        <div class="max-w-7xl mx-auto px-8 text-center space-y-16">
+            <div class="space-y-4">
+                <span class="text-h-gold text-[10px] tracking-[0.6em] uppercase font-bold">Global Presence</span>
+                <h2 class="text-5xl lg:text-7xl font-serif text-h-burgundy">Primary <span class="italic">Jurisdictions.</span></h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                <div class="p-10 border border-h-gold/10 hover:border-h-gold transition-all duration-700 group cursor-pointer hover:bg-h-pearl">
+                    <h6 class="text-[10px] font-bold uppercase tracking-[0.3em] text-h-obsidian group-hover:text-h-burgundy">London</h6>
+                    <span class="block w-4 h-[1px] bg-h-gold mx-auto mt-4 transition-all group-hover:w-10"></span>
+                </div>
+                <div class="p-10 border border-h-gold/10 hover:border-h-gold transition-all duration-700 group cursor-pointer hover:bg-h-pearl">
+                    <h6 class="text-[10px] font-bold uppercase tracking-[0.3em] text-h-obsidian group-hover:text-h-burgundy">Monaco</h6>
+                    <span class="block w-4 h-[1px] bg-h-gold mx-auto mt-4 transition-all group-hover:w-10"></span>
+                </div>
+                <div class="p-10 border border-h-gold/10 hover:border-h-gold transition-all duration-700 group cursor-pointer hover:bg-h-pearl">
+                    <h6 class="text-[10px] font-bold uppercase tracking-[0.3em] text-h-obsidian group-hover:text-h-burgundy">New York</h6>
+                    <span class="block w-4 h-[1px] bg-h-gold mx-auto mt-4 transition-all group-hover:w-10"></span>
+                </div>
+                <div class="p-10 border border-h-gold/10 hover:border-h-gold transition-all duration-700 group cursor-pointer hover:bg-h-pearl">
+                    <h6 class="text-[10px] font-bold uppercase tracking-[0.3em] text-h-obsidian group-hover:text-h-burgundy">Paris</h6>
+                    <span class="block w-4 h-[1px] bg-h-gold mx-auto mt-4 transition-all group-hover:w-10"></span>
+                </div>
+                <div class="p-10 border border-h-gold/10 hover:border-h-gold transition-all duration-700 group cursor-pointer hover:bg-h-pearl">
+                    <h6 class="text-[10px] font-bold uppercase tracking-[0.3em] text-h-obsidian group-hover:text-h-burgundy">Dubai</h6>
+                    <span class="block w-4 h-[1px] bg-h-gold mx-auto mt-4 transition-all group-hover:w-10"></span>
+                </div>
+                <div class="p-10 border border-h-gold/10 hover:border-h-gold transition-all duration-700 group cursor-pointer hover:bg-h-pearl">
+                    <h6 class="text-[10px] font-bold uppercase tracking-[0.3em] text-h-obsidian group-hover:text-h-burgundy">Singapore</h6>
+                    <span class="block w-4 h-[1px] bg-h-gold mx-auto mt-4 transition-all group-hover:w-10"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-48 bg-h-obsidian relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay" style="background-image: url('https://www.transparenttextures.com/patterns/pinstripe.png');"></div>
+
+        <div class="max-w-[1800px] mx-auto px-8 lg:px-20 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
+            <div class="space-y-16">
+                <div class="space-y-4">
+                    <h2 class="text-h-gold text-[10px] tracking-[0.6em] uppercase font-bold">Private Inventory</h2>
+                    <h3 class="text-6xl md:text-8xl font-serif italic text-h-pearl leading-none">Access <br><span class="not-italic text-h-gold">The Vault.</span></h3>
+                </div>
+                
+                <p class="text-h-pearl/40 text-xl font-light leading-relaxed max-w-lg italic">
+                    Our most prestigious holdings are never published. These assets transition between private owners through a discreet internal ledger.
+                </p>
+
+                <div class="flex flex-col gap-10">
+                    <div class="flex gap-10 group border-l border-h-gold/20 pl-8 hover:border-h-gold transition-all duration-700">
+                        <span class="text-4xl font-serif text-h-gold italic opacity-30 group-hover:opacity-100 transition-opacity">01</span>
+                        <div>
+                            <h4 class="text-lg font-sans font-semibold uppercase tracking-widest text-h-pearl mb-2">Off-Market Sourcing</h4>
+                            <p class="text-h-pearl/30 text-[11px] leading-relaxed max-w-sm uppercase tracking-wider">Acquisitions tailored to bespoke family office mandates.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-10 group border-l border-h-gold/20 pl-8 hover:border-h-gold transition-all duration-700">
+                        <span class="text-4xl font-serif text-h-gold italic opacity-30 group-hover:opacity-100 transition-opacity">02</span>
+                        <div>
+                            <h4 class="text-lg font-sans font-semibold uppercase tracking-widest text-h-pearl mb-2">Trust Structures</h4>
+                            <p class="text-h-pearl/30 text-[11px] leading-relaxed max-w-sm uppercase tracking-wider">Seamless legal integration for high-security portfolio transfer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <div class="w-full aspect-square bg-white/5 border border-h-gold/20 flex flex-col items-center justify-center p-10 md:p-16 text-center space-y-10 group backdrop-blur-sm">
+                    <div class="w-20 h-20 border border-h-gold flex items-center justify-center text-h-gold animate-spin-slow">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-serif italic text-h-pearl leading-tight">Request Entry to the <br> Confidential Registry.</h3>
+                    <div class="w-16 h-[1px] bg-h-gold"></div>
+                    <button class="btn-atelier text-h-pearl hover:text-h-obsidian border-white/20 hover:border-h-gold">Request Credentials</button>
+                </div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[115%] h-[115%] border border-h-gold/5 rounded-full -z-10 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-40 bg-h-pearl">
+        <div class="max-w-4xl mx-auto px-8 space-y-24">
+            <div class="text-center space-y-4">
+                <h2 class="text-h-gold text-[10px] tracking-[0.6em] uppercase font-bold">The Collective Standard</h2>
+                <h3 class="text-5xl font-serif text-h-burgundy">Methodology.</h3>
+            </div>
+
+            <div class="space-y-4">
+                <div class="group border-b border-h-gold/20 pb-8 hover:border-h-gold transition-all duration-500 cursor-pointer">
+                    <div class="flex justify-between items-center">
+                        <span class="text-h-gold font-serif italic text-2xl">01</span>
+                        <h4 class="text-xl font-bold uppercase tracking-widest text-h-obsidian">Historical Audit</h4>
+                        <i class="fa-solid fa-plus text-h-gold text-xs"></i>
+                    </div>
+                    <div class="mt-8 max-h-0 overflow-hidden group-hover:max-h-40 transition-all duration-700">
+                        <p class="text-h-obsidian/40 uppercase text-[10px] tracking-widest leading-loose">We trace property ownership back 50 years to ensure clean title and provenance in high-stakes jurisdictions.</p>
+                    </div>
+                </div>
+                <div class="group border-b border-h-gold/20 pb-8 hover:border-h-gold transition-all duration-500 cursor-pointer">
+                    <div class="flex justify-between items-center">
+                        <span class="text-h-gold font-serif italic text-2xl">02</span>
+                        <h4 class="text-xl font-bold uppercase tracking-widest text-h-obsidian">Architectural Vetting</h4>
+                        <i class="fa-solid fa-plus text-h-gold text-xs"></i>
+                    </div>
+                    <div class="mt-8 max-h-0 overflow-hidden group-hover:max-h-40 transition-all duration-700">
+                        <p class="text-h-obsidian/40 uppercase text-[10px] tracking-widest leading-loose">Assessment of structural longevity and preservation potential by our internal team of classical architects.</p>
+                    </div>
+                </div>
+                <div class="group border-b border-h-gold/20 pb-8 hover:border-h-gold transition-all duration-500 cursor-pointer">
+                    <div class="flex justify-between items-center">
+                        <span class="text-h-gold font-serif italic text-2xl">03</span>
+                        <h4 class="text-xl font-bold uppercase tracking-widest text-h-obsidian">Yield Optimization</h4>
+                        <i class="fa-solid fa-plus text-h-gold text-xs"></i>
+                    </div>
+                    <div class="mt-8 max-h-0 overflow-hidden group-hover:max-h-40 transition-all duration-700">
+                        <p class="text-h-obsidian/40 uppercase text-[10px] tracking-widest leading-loose">Ensuring that every acquisition serves as a robust pillar in a diversified global wealth strategy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-48 bg-white relative">
+        <div class="max-w-5xl mx-auto px-8 text-center space-y-20 relative z-10">
+            <div class="space-y-6">
+                <span class="text-h-gold text-[10px] tracking-[0.8em] uppercase font-bold">Privileged Communications</span>
+                <h2 class="text-6xl md:text-[7.5rem] font-serif italic text-h-burgundy leading-[0.8]">Refined <br> <span class="not-italic text-h-obsidian">Intelligence.</span></h2>
+                <p class="text-lg font-light italic text-h-obsidian/40 max-w-xl mx-auto leading-relaxed">
+                    Subscribe to our quarterly dossier on global wealth movement and upcoming private viewing opportunities.
+                </p>
+            </div>
+            
+            <form class="relative max-w-2xl mx-auto">
+                <div class="flex flex-col md:flex-row shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)]">
+                    <input type="email" 
+                           placeholder="OFFICIAL EMAIL ADDRESS" 
+                           class="flex-grow bg-white border-none py-10 px-12 text-h-burgundy focus:ring-0 placeholder:text-h-obsidian/20 text-[11px] font-bold tracking-[0.3em] outline-none">
+                    <button class="bg-h-burgundy text-white px-16 py-10 font-bold uppercase text-[11px] tracking-[0.4em] hover:bg-h-gold transition-all duration-700">
+                        Join Dossier
+                    </button>
+                </div>
+                <div class="mt-12 flex items-center justify-center gap-4 text-[9px] font-bold text-h-obsidian/20 uppercase tracking-[0.5em]">
+                    <i class="fa-solid fa-lock text-[8px]"></i>
+                    Secure SSL Transmission • No Third Party Disclosure
+                </div>
+            </form>
+        </div>
+        
+        <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 pointer-events-none opacity-[0.03]">
+            <span class="text-[20vw] font-serif italic text-h-burgundy whitespace-nowrap leading-none">Heritage Dossier</span>
+        </div>
+    </section>
+
+</main>
+
+<style>
+    .animate-spin-slow {
+        animation: spin 25s linear infinite;
+    }
+    
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .animate-subtle-float {
+        animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-30px) rotate(2deg); }
+    }
+
+    .animate-marquee {
+        animation: marquee 50s linear infinite;
+    }
+
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    /* Logic for Masonry-like staggering in Tailwind Grid */
+    @media (min-width: 1024px) {
+        .lg\:col-span-4:nth-child(even) {
+            margin-top: 15rem;
+        }
+        .lg\:col-span-8:nth-child(even) {
+            margin-top: 5rem;
+        }
+    }
+
+    /* Custom Selection Color */
+    ::selection {
+        background-color: #C5A059; /* h-gold */
+        color: white;
+    }
+
+    /* Scrollbar Styling for Boutique Feel */
+    ::-webkit-scrollbar {
+        width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #F8F5F2; /* h-pearl */
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #C5A059; /* h-gold */
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initialize AOS or other smooth-scroll boutique behaviors
+        console.log("Estate Heritage Interface Initialized...");
+    });
+</script>
+{% endblock %}

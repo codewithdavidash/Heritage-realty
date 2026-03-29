@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %} | {{ listing.title }} | Private Asset Dossier {% endblock %}
+
+{% block content %}
+<main class="bg-h-pearl selection:bg-h-gold selection:text-white">
+
+    <section class="relative min-h-[85vh] lg:h-screen w-full overflow-hidden bg-h-obsidian">
+        {% if listing.photo_main %}
+        <div class="absolute inset-0">
+            <img src="{{ listing.photo_main.url }}" alt="{{ listing.title }}" 
+                 class="absolute inset-0 w-full h-full object-cover opacity-50 zoom-in-animation grayscale-[30%] group-hover:grayscale-0 transition-all duration-[10s]">
+        </div>
+        {% endif %}
+        
+        <div class="absolute inset-0 bg-gradient-to-b from-h-obsidian/60 via-transparent to-h-obsidian"></div>
+        
+        <div class="absolute top-40 left-12 z-20 hidden xl:flex flex-col gap-8 animate__animated animate__fadeInLeft">
+            <div class="flex flex-col border-l border-h-gold/30 pl-4">
+                <span class="text-[8px] text-h-gold uppercase tracking-[0.5em] font-bold">Asset Classification</span>
+                <span class="text-xs text-white uppercase tracking-widest font-light">Heritage Tier // Sovereign</span>
+            </div>
+            <div class="flex flex-col border-l border-h-gold/30 pl-4">
+                <span class="text-[8px] text-h-gold uppercase tracking-[0.5em] font-bold">Registry ID</span>
+                <span class="text-xs text-white uppercase tracking-widest font-light">#AS-{{ listing.id|stringformat:".8s" }}</span>
+            </div>
+            <div class="flex flex-col border-l border-h-gold/30 pl-4">
+                <span class="text-[8px] text-h-gold uppercase tracking-[0.5em] font-bold">Security Status</span>
+                <span class="text-xs text-green-500 uppercase tracking-widest font-light">Vetted & Cleared</span>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 lg:bottom-24 left-0 w-full z-20">
+            <div class="max-w-[1800px] mx-auto px-6 lg:px-20">
+                <div class="max-w-6xl space-y-6 lg:space-y-10">
+                    <nav class="flex items-center space-x-4 lg:space-x-6 text-[9px] lg:text-[11px] uppercase tracking-[0.4em] lg:tracking-[0.6em] text-h-gold font-bold animate__animated animate__fadeInUp">
+                        <a href="{% url 'listings' %}" class="hover:text-white transition-colors">Global Portfolio</a>
+                        <span class="w-6 lg:w-12 h-[1px] bg-h-gold/40"></span>
+                        <span class="text-white/60 font-light truncate">{{ listing.city }} Registry</span>
+                    </nav>
+                    
+                    <h1 class="text-5xl md:text-8xl lg:text-[11rem] font-serif text-white leading-[0.9] tracking-tighter animate__animated animate__fadeInUp animate__delay-1s">
+                        {{ listing.title }}<span class="text-h-gold italic">.</span>
+                    </h1>
+                    
+                    <div class="flex flex-col md:flex-row md:items-center gap-6 lg:gap-16 pt-4 animate__animated animate__fadeInUp animate__delay-2s">
+                        <div class="space-y-1">
+                            <p class="text-lg lg:text-2xl text-white/70 font-serif italic max-w-xl">{{ listing.address }}</p>
+                            <p class="text-[10px] text-h-gold/60 uppercase tracking-widest">{{ listing.zipcode }} // {{ listing.state }}</p>
+                        </div>
+                        <div class="hidden md:block h-12 w-[1px] bg-h-gold/20"></div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-h-gold animate-pulse"></div>
+                            <span class="text-white text-[9px] lg:text-[10px] uppercase tracking-[0.5em] font-bold">Private Acquisition Enabled</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white/90 backdrop-blur-2xl border-b border-h-gold/10 lg:sticky top-0 z-[45] shadow-xl">
+        <div class="max-w-[1800px] mx-auto px-6 lg:px-20 py-6 lg:py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:flex lg:justify-between items-center gap-8 lg:gap-4">
+                
+                <div class="flex flex-col col-span-1">
+                    <span class="text-[8px] lg:text-[9px] uppercase tracking-[0.4em] text-h-gold font-bold mb-1 lg:mb-2">Valuation</span>
+                    <span class="text-xl lg:text-3xl font-serif text-h-burgundy italic">${{ listing.price|intcomma }}</span>
+                </div>
+
+                <div class="flex flex-col col-span-1 border-l border-h-gold/10 pl-6 lg:pl-16">
+                    <span class="text-[8px] lg:text-[9px] uppercase tracking-[0.4em] text-h-gold font-bold mb-1 lg:mb-2">Interior</span>
+                    <span class="text-lg lg:text-xl text-h-obsidian font-light">{{ listing.sqft|intcomma }} <span class="text-[10px] uppercase ml-1 opacity-50">SQFT</span></span>
+                </div>
+
+                <div class="flex flex-col col-span-1 border-l border-h-gold/10 pl-6 lg:pl-16">
+                    <span class="text-[8px] lg:text-[9px] uppercase tracking-[0.4em] text-h-gold font-bold mb-1 lg:mb-2">Quarters</span>
+                    <span class="text-lg lg:text-xl text-h-obsidian font-light">{{ listing.bedrooms }} BD <span class="mx-1 text-h-gold">/</span> {{ listing.bathrooms }} BA</span>
+                </div>
+
+                <div class="flex items-center justify-end gap-4 lg:gap-10 col-span-1 md:col-span-1">
+                    <button class="hidden xl:flex items-center text-[9px] uppercase tracking-[0.4em] font-bold text-h-gold hover:text-h-burgundy transition-all group">
+                        Dossier PDF <i class="fa-solid fa-arrow-down-long ml-3 group-hover:translate-y-1 transition-transform"></i>
+                    </button>
+                    <a href="#inquire" class="w-full lg:w-auto text-center bg-h-burgundy text-white px-6 lg:px-10 py-4 lg:py-5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-h-obsidian transition-all shadow-lg hover:shadow-h-burgundy/20">
+                        Inquire
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-48">
+        <div class="max-w-[1800px] mx-auto px-6 lg:px-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-32">
+                
+                <div class="lg:col-span-7 space-y-24 lg:space-y-48">
+                    
+                    <div class="space-y-10 lg:space-y-16">
+                        <div class="flex items-center gap-6">
+                            <h3 class="text-[10px] lg:text-[11px] uppercase tracking-[0.5em] text-h-gold font-bold">The Narrative</h3>
+                            <div class="flex-grow h-[1px] bg-h-gold/20"></div>
+                        </div>
+                        <div class="prose prose-stone max-w-none">
+                            <p class="text-3xl lg:text-5xl font-serif text-h-burgundy leading-[1.1] mb-12 italic tracking-tight">
+                                "{{ listing.title }} represents a rare convergence of architectural purity and technological sophistication."
+                            </p>
+                            <div class="text-lg lg:text-xl font-light text-h-obsidian/80 leading-[2] space-y-8 font-sans">
+                                {{ listing.description|linebreaks }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 p-10 lg:p-20 bg-h-stone/10 border border-h-gold/10">
+                        <div class="space-y-4">
+                            <h4 class="text-[9px] uppercase tracking-[0.4em] text-h-gold font-bold">Climate Systems</h4>
+                            <p class="text-sm text-h-obsidian/60 leading-relaxed font-light">Multi-zone atmospheric control with medical-grade HEPA filtration and humidity stabilization.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="text-[9px] uppercase tracking-[0.4em] text-h-gold font-bold">Security Matrix</h4>
+                            <p class="text-sm text-h-obsidian/60 leading-relaxed font-light">Biometric access points, encrypted fiber backbone, and 24/7 localized monitoring capabilities.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="text-[9px] uppercase tracking-[0.4em] text-h-gold font-bold">Automated Living</h4>
+                            <p class="text-sm text-h-obsidian/60 leading-relaxed font-light">Savant-integrated lighting, audio, and shade systems with customized circadian programming.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="text-[9px] uppercase tracking-[0.4em] text-h-gold font-bold">Sustainability</h4>
+                            <p class="text-sm text-h-obsidian/60 leading-relaxed font-light">Tesla Powerwall integration and regenerative thermal energy systems for off-grid resilience.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-12">
+                         <div class="flex items-center gap-6">
+                            <h3 class="text-[10px] lg:text-[11px] uppercase tracking-[0.5em] text-h-gold font-bold">Visual Registry</h3>
+                            <div class="flex-grow h-[1px] bg-h-gold/20"></div>
+                        </div>
+                        <div class="grid grid-cols-12 gap-4 lg:gap-8">
+                            {% for img in listing.gallery.all %}
+                                <div class="{% if forloop.first %}col-span-12 aspect-[16/9] lg:aspect-[21/9]{% elif forloop.counter <= 3 %}col-span-12 md:col-span-6 aspect-square{% else %}col-span-12 md:col-span-4 aspect-[4/5]{% endif %} overflow-hidden bg-h-stone/20 relative group">
+                                    <img src="{{ img.image.url }}" class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[3s] ease-out">
+                                    <div class="absolute inset-0 bg-h-obsidian/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                    <div class="absolute bottom-6 left-6 text-[8px] text-white uppercase tracking-[0.4em] opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700">Perspective // 0{{ forloop.counter }}</div>
+                                </div>
+                            {% empty %}
+                                <div class="col-span-12 py-32 text-center border border-dashed border-h-gold/30">
+                                    <p class="text-[10px] uppercase tracking-widest text-h-gold/60">Restricted visual data pending security clearance</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="lg:sticky lg:top-48 space-y-12 lg:space-y-20">
+                        
+                        <div class="p-8 lg:p-14 border border-h-gold/10 bg-white relative overflow-hidden group shadow-sm">
+                            <div class="absolute top-0 right-0 w-40 h-40 bg-h-stone/5 skew-x-[45deg] translate-x-24 -translate-y-24"></div>
+                            
+                            <h4 class="text-[9px] uppercase tracking-[0.4em] text-h-gold font-bold mb-10">Asset Advisor</h4>
+                            <div class="flex items-center space-x-8 lg:space-x-10">
+                                <div class="relative flex-shrink-0">
+                                    {% if listing.realtor.photo %}
+                                    <img src="{{ listing.realtor.photo.url }}" class="w-20 h-20 lg:w-32 lg:h-32 object-cover grayscale group-hover:grayscale-0 transition-all duration-1000">
+                                    {% endif %}
+                                    <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-h-gold flex items-center justify-center text-[10px] text-white">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <p class="text-2xl lg:text-3xl font-serif text-h-burgundy italic leading-tight">{{ listing.realtor.name }}</p>
+                                    <p class="text-[10px] uppercase tracking-[0.2em] text-h-gold font-bold">{{ listing.realtor.specialization }}</p>
+                                    <div class="flex gap-6 pt-4">
+                                        <a href="#" class="text-h-obsidian/40 hover:text-h-gold transition-colors"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                                        <a href="mailto:{{ listing.realtor.email }}" class="text-h-obsidian/40 hover:text-h-gold transition-colors"><i class="fa-solid fa-paper-plane text-sm"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="inquire" class="p-8 lg:p-14 bg-h-obsidian text-white relative shadow-2xl">
+                            <div class="absolute top-0 left-0 w-full h-[3px] bg-h-gold"></div>
+                            
+                            <h4 class="text-3xl lg:text-4xl font-serif italic text-h-pearl mb-4 tracking-tight">Initialize Acquisition</h4>
+                            <p class="text-[10px] uppercase tracking-[0.4em] text-h-gold font-bold mb-12">Registry Encryption Active</p>
+                            
+                            <form action="{% url 'listing_detail' listing.id %}" method="POST" class="space-y-10">
+                                {% csrf_token %}
+                                
+                                <div class="space-y-6">
+                                    {% for field in inquiry_form %}
+                                    <div class="relative group">
+                                        <label class="text-[8px] uppercase tracking-[0.4em] text-h-gold/60 font-bold mb-2 block">{{ field.label }}</label>
+                                        {{ field }}
+                                        <div class="absolute bottom-0 left-0 w-0 h-[1px] bg-h-gold group-focus-within:w-full transition-all duration-700"></div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
+                                <button type="submit" class="w-full py-6 bg-transparent border border-h-gold/40 text-h-gold uppercase tracking-[0.5em] text-[10px] font-bold hover:bg-h-gold hover:text-h-obsidian transition-all duration-500">
+                                    Request Clearance
+                                </button>
+                                
+                                <div class="flex flex-col items-center gap-4 opacity-30">
+                                    <div class="h-8 w-[1px] bg-h-pearl"></div>
+                                    <p class="text-[8px] text-center uppercase tracking-[0.4em]">256-bit TLS v1.3 Secure Channel</p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-h-obsidian py-32 lg:py-48 overflow-hidden relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-h-gold to-transparent"></div>
+        <div class="max-w-[1800px] mx-auto px-6 lg:px-20 text-center space-y-12">
+            <h3 class="text-[10px] lg:text-[12px] uppercase tracking-[0.8em] text-h-gold font-bold">Location Intelligence</h3>
+            <h2 class="text-4xl lg:text-7xl font-serif text-white italic tracking-tighter">{{ listing.city }}, {{ listing.state }}</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-4xl mx-auto pt-12">
+                <div class="space-y-2">
+                    <span class="block text-2xl text-h-gold font-light">12min</span>
+                    <span class="block text-[8px] text-white/40 uppercase tracking-widest">Private Terminal</span>
+                </div>
+                <div class="space-y-2">
+                    <span class="block text-2xl text-h-gold font-light">04min</span>
+                    <span class="block text-[8px] text-white/40 uppercase tracking-widest">Financial District</span>
+                </div>
+                <div class="space-y-2">
+                    <span class="block text-2xl text-h-gold font-light">98.2</span>
+                    <span class="block text-[8px] text-white/40 uppercase tracking-widest">Safety Index</span>
+                </div>
+                <div class="space-y-2">
+                    <span class="block text-2xl text-h-gold font-light">Exclusive</span>
+                    <span class="block text-[8px] text-white/40 uppercase tracking-widest">Zoning Tier</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 lg:py-40 bg-h-stone/5 border-t border-h-gold/10">
+        <div class="max-w-[1800px] mx-auto px-6 lg:px-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 lg:mb-24 gap-6">
+                <div class="space-y-4">
+                    <h3 class="text-[10px] uppercase tracking-[0.6em] text-h-gold font-bold">Market Proximity</h3>
+                    <p class="text-3xl lg:text-4xl font-serif italic text-h-burgundy">Comparable Holdings</p>
+                </div>
+                <a href="{% url 'listings' %}" class="group text-[10px] uppercase tracking-[0.4em] text-h-obsidian/50 hover:text-h-gold transition-all flex items-center">
+                    Access Full Registry <i class="fa-solid fa-chevron-right ml-4 group-hover:translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16">
+                {% for nearby in nearby_listings %}
+                    <a href="{% url 'listing_detail' nearby.id %}" class="group block space-y-8">
+                        <div class="aspect-[16/10] overflow-hidden bg-h-obsidian relative">
+                            {% if nearby.photo_main %}
+                            <img src="{{ nearby.photo_main.url }}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-[2s]">
+                            {% endif %}
+                            <div class="absolute top-6 right-6">
+                                <span class="bg-h-obsidian/60 backdrop-blur-md text-white text-[8px] px-4 py-2 uppercase tracking-[0.3em]">Tier 0{{ forloop.counter }}</span>
+                            </div>
+                            <div class="absolute bottom-0 left-0 bg-h-pearl px-6 py-4 text-xs font-bold tracking-[0.2em] text-h-burgundy">
+                                ${{ nearby.price|intcomma }}
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h5 class="font-serif italic text-2xl lg:text-3xl text-h-burgundy group-hover:text-h-gold transition-colors">{{ nearby.title }}</h5>
+                            <div class="flex items-center gap-4 text-[9px] uppercase tracking-[0.3em] text-h-obsidian/40">
+                                <span>{{ nearby.city }}</span>
+                                <span class="w-1 h-1 rounded-full bg-h-gold/40"></span>
+                                <span>{{ nearby.sqft }} SQFT</span>
+                            </div>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-h-obsidian border-t border-h-gold/20 py-20 px-6">
+    <div class="max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-16 items-center">
+        <div class="text-[8px] uppercase tracking-[0.6em] text-white/20">
+            &copy; 2026 Atelier Real Estate. All rights reserved. Private Registry.
+        </div>
+        <div class="flex justify-center">
+             <div class="text-h-gold text-2xl font-serif italic tracking-widest">ATELIER</div>
+        </div>
+        <div class="flex justify-center lg:justify-end gap-10">
+            <a href="#" class="text-[8px] uppercase tracking-[0.4em] text-white/40 hover:text-h-gold transition-colors">Privacy Protocols</a>
+            <a href="#" class="text-[8px] uppercase tracking-[0.4em] text-white/40 hover:text-h-gold transition-colors">Digital Security</a>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* Parallax & Animation Tuning */
+    .zoom-in-animation {
+        animation: slowZoom 60s infinite alternate ease-in-out;
+    }
+    @keyframes slowZoom {
+        from { transform: scale(1.0) translate(0, 0); }
+        to { transform: scale(1.15) translate(-2%, -2%); }
+    }
+
+    /* Scroll Behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Form UI Refinement */
+    #inquire form input, 
+    #inquire form textarea,
+    #inquire form select {
+        width: 100%;
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(197, 160, 89, 0.2) !important;
+        padding: 1.25rem 0 !important;
+        color: #ffffff !important;
+        font-size: 12px !important;
+        letter-spacing: 0.15em !important;
+        text-transform: uppercase !important;
+        outline: none !important;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    #inquire form input:focus {
+        border-bottom-color: #C5A059 !important;
+        padding-left: 10px !important;
+    }
+
+    /* Remove Default Django Labels */
+    #inquire form p label { display: none; }
+    #inquire form p { margin-bottom: 0; }
+
+    /* Responsive Typography Overrides */
+    @media (max-width: 1024px) {
+        .prose p.text-5xl { font-size: 2.25rem; line-height: 1.2; }
+        section.py-48 { padding-top: 5rem; padding-bottom: 5rem; }
+    }
+</style>
+{% endblock %}

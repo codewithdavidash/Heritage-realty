@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %} | Private Asset Registry | Global Portfolio {% endblock %}
+
+{% block content %}
+<main class="bg-h-pearl pt-32">
+
+    <section class="px-8 lg:px-20 py-20 border-b border-h-gold/10">
+        <div class="max-w-[1800px] mx-auto flex flex-col lg:flex-row justify-between items-end gap-12">
+            <div class="space-y-6 animate__animated animate__fadeIn">
+                <nav class="flex items-center gap-4 text-[9px] font-bold uppercase tracking-[0.5em] text-h-gold">
+                    <span>Master Ledger</span>
+                    <span class="w-8 h-[1px] bg-h-gold/30"></span>
+                    <span class="text-h-obsidian/40">2026 Collection</span>
+                </nav>
+                <h1 class="text-6xl md:text-8xl font-serif text-h-burgundy leading-none tracking-tighter">
+                    The <span class="italic font-normal">Registry.</span>
+                </h1>
+                <p class="text-h-obsidian/40 max-w-md font-light italic leading-relaxed">
+                    A curated selection of verified sovereign assets currently available for private acquisition across our global network.
+                </p>
+            </div>
+
+            <div class="hidden xl:grid grid-cols-3 gap-12 border-l border-h-gold/20 pl-12 pb-2">
+                <div>
+                    <span class="block text-[8px] text-h-gold uppercase tracking-widest mb-1 font-bold">Public Listings</span>
+                    <span class="text-2xl font-serif text-h-obsidian">{{ listings|length }} Units</span>
+                </div>
+                <div>
+                    <span class="block text-[8px] text-h-gold uppercase tracking-widest mb-1 font-bold">Market Cap</span>
+                    <span class="text-2xl font-serif text-h-obsidian">$1.84B</span>
+                </div>
+                <div>
+                    <span class="block text-[8px] text-h-gold uppercase tracking-widest mb-1 font-bold">Status</span>
+                    <span class="text-[10px] text-green-600 uppercase tracking-widest flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Live Sync
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sticky top-0 z-[40] bg-white/90 backdrop-blur-xl border-b border-h-gold/10">
+        <div class="max-w-[1800px] mx-auto px-8 lg:px-20 py-6">
+            <form action="{% url 'listings:search' %}" method="GET" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 items-center">
+                
+                <div class="relative group">
+                    <label class="absolute -top-3 left-0 text-[7px] uppercase tracking-[0.4em] text-h-gold font-bold">Reference Search</label>
+                    <input type="text" name="keywords" placeholder="CITY OR KEYWORD..." 
+                           class="w-full bg-transparent border-b border-h-gold/20 py-2 text-[10px] tracking-widest outline-none focus:border-h-gold transition-all uppercase placeholder:text-h-obsidian/20">
+                </div>
+
+                <div class="relative group">
+                    <label class="absolute -top-3 left-0 text-[7px] uppercase tracking-[0.4em] text-h-gold font-bold">Global Region</label>
+                    <select name="city" class="w-full bg-transparent border-b border-h-gold/20 py-2 text-[10px] tracking-widest outline-none focus:border-h-gold appearance-none uppercase cursor-pointer">
+                        <option value="">All Jurisdictions</option>
+                        {% for city in city_choices %}
+                            <option value="{{ city }}">{{ city }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="relative group">
+                    <label class="absolute -top-3 left-0 text-[7px] uppercase tracking-[0.4em] text-h-gold font-bold">Asset Volume</label>
+                    <select name="bedrooms" class="w-full bg-transparent border-b border-h-gold/20 py-2 text-[10px] tracking-widest outline-none focus:border-h-gold appearance-none uppercase cursor-pointer">
+                        <option value="">Any Configuration</option>
+                        <option value="1">1+ Bedrooms</option>
+                        <option value="3">3+ Bedrooms</option>
+                        <option value="5">Sovereign (5+)</option>
+                    </select>
+                </div>
+
+                <div class="relative group">
+                    <label class="absolute -top-3 left-0 text-[7px] uppercase tracking-[0.4em] text-h-gold font-bold">Max Acquisition</label>
+                    <select name="price" class="w-full bg-transparent border-b border-h-gold/20 py-2 text-[10px] tracking-widest outline-none focus:border-h-gold appearance-none uppercase cursor-pointer">
+                        <option value="">No Ceiling</option>
+                        <option value="1000000">$1M+</option>
+                        <option value="5000000">$5M+</option>
+                        <option value="10000000">$10M+</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="bg-h-obsidian text-h-pearl py-4 text-[9px] uppercase tracking-[0.5em] font-bold hover:bg-h-gold transition-all duration-500 shadow-lg">
+                    Update Registry
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="py-24">
+        <div class="max-w-[1800px] mx-auto px-8 lg:px-20">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-12 gap-y-32">
+                {% if listings %}
+                    {% for listing in listings %}
+                    
+                    <div class="{% if forloop.counter|divisibleby:5 %}lg:col-span-8{% else %}lg:col-span-4{% endif %} group" data-aos="fade-up">
+                        <div class="relative overflow-hidden bg-white p-6 shadow-sm border border-h-gold/5 transition-all duration-1000 hover:shadow-2xl">
+                            
+                            <div class="relative overflow-hidden {% if forloop.counter|divisibleby:5 %}aspect-[21/9]{% else %}aspect-[3/4]{% endif %}">
+                                <a href="{% url 'listings:asset_detail' listing.id %}">
+                                    <img src="{{ listing.photo_main.url }}" 
+                                         class="w-full h-full object-cover transition-transform duration-[4s] group-hover:scale-105 grayscale-[30%] group-hover:grayscale-0">
+                                </a>
+                                
+                                <div class="absolute top-6 left-6 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                                    <span class="bg-h-obsidian/80 backdrop-blur text-[7px] text-white px-3 py-1 tracking-widest uppercase">
+                                        Ref: #HRT-{{ listing.id|stringformat:"03d" }}
+                                    </span>
+                                </div>
+
+                                <div class="absolute bottom-6 right-6">
+                                    <div class="bg-h-pearl/90 backdrop-blur px-6 py-3 border border-h-gold/20">
+                                        <p class="text-[12px] font-serif italic text-h-burgundy">${{ listing.price|intcomma }}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-10 space-y-6">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-2xl font-serif text-h-obsidian group-hover:text-h-gold transition-colors duration-500">
+                                            <a href="{% url 'listings:asset_detail' listing.id %}">{{ listing.title }}</a>
+                                        </h3>
+                                        <p class="text-[9px] uppercase tracking-[0.4em] text-h-obsidian/40 mt-2 font-bold">{{ listing.city }}, {{ listing.state }}</p>
+                                    </div>
+                                    <div class="h-10 w-[1px] bg-h-gold/20"></div>
+                                    <div class="text-right">
+                                        <span class="block text-[8px] text-h-gold uppercase tracking-widest font-bold">Sqft</span>
+                                        <span class="text-xs font-light">{{ listing.sqft|intcomma }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-8 pt-4 border-t border-h-gold/10">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-bed text-[10px] text-h-gold/60"></i>
+                                        <span class="text-[9px] uppercase tracking-widest text-h-obsidian/60">{{ listing.bedrooms }} Beds</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-bath text-[10px] text-h-gold/60"></i>
+                                        <span class="text-[9px] uppercase tracking-widest text-h-obsidian/60">{{ listing.bathrooms }} Baths</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if forloop.counter == 4 %}
+                    <div class="lg:col-span-4 relative group cursor-pointer">
+                        <div class="h-full bg-h-obsidian p-10 flex flex-col justify-center items-center text-center border border-h-gold/20 space-y-8 overflow-hidden">
+                            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                            <div class="w-16 h-16 border border-h-gold flex items-center justify-center text-h-gold rotate-45 group-hover:rotate-180 transition-transform duration-1000">
+                                <i class="fa-solid fa-lock -rotate-45 group-hover:-rotate-180 transition-transform"></i>
+                            </div>
+                            <div class="space-y-2 relative z-10">
+                                <h4 class="text-h-gold text-[10px] tracking-[0.5em] uppercase font-bold">Off-Market Asset</h4>
+                                <h5 class="text-2xl font-serif text-h-pearl italic">The Kensington Vault</h5>
+                            </div>
+                            <p class="text-[10px] text-h-pearl/30 uppercase tracking-[0.2em] leading-relaxed relative z-10">
+                                This ultra-high-net-worth asset is restricted to verified legacy partners.
+                            </p>
+                            <a href="#" class="btn-atelier border-h-gold text-h-gold hover:text-white relative z-10">Verify Access</a>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% endfor %}
+                {% else %}
+                    <div class="lg:col-span-12 py-40 text-center">
+                        <h3 class="text-2xl font-serif italic text-h-burgundy">No assets currently match your criteria.</h3>
+                        <p class="text-[10px] uppercase tracking-widest text-h-gold mt-4">Expand your search parameters or contact our advisory desk.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mt-40 border-t border-h-gold/10 pt-20">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] uppercase tracking-[0.5em] text-h-obsidian/30 font-bold">Catalogue Page {{ listings.number }} of {{ listings.paginator.num_pages }}</span>
+                    
+                    <div class="flex gap-4">
+                        {% if listings.has_previous %}
+                            <a href="?page={{ listings.previous_page_number }}" class="w-16 h-16 border border-h-gold/20 flex items-center justify-center text-h-gold hover:bg-h-obsidian hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                        {% endif %}
+                        
+                        {% if listings.has_next %}
+                            <a href="?page={{ listings.next_page_number }}" class="w-16 h-16 border border-h-gold/20 flex items-center justify-center text-h-gold hover:bg-h-obsidian hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-40 bg-h-obsidian relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-h-gold/5 -skew-x-12 translate-x-20"></div>
+        <div class="max-w-7xl mx-auto px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="space-y-12">
+                    <h3 class="text-5xl md:text-7xl font-serif text-h-pearl leading-none italic">Cannot find the <br><span class="not-italic text-h-gold">specific asset?</span></h3>
+                    <p class="text-h-pearl/40 font-light text-xl leading-relaxed">
+                        90% of our ultra-luxury transactions occur off-market. Our private acquisition team can source properties globally based on your specific legal and architectural requirements.
+                    </p>
+                    <div class="flex gap-12 pt-8">
+                        <div class="space-y-2">
+                            <span class="block text-[8px] text-h-gold uppercase tracking-widest font-bold">London Desk</span>
+                            <span class="text-h-pearl text-sm font-light">+44 20 7946 0123</span>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="block text-[8px] text-h-gold uppercase tracking-widest font-bold">Secure Signal</span>
+                            <span class="text-h-pearl text-sm font-light">@heritage_advisory</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm p-16 border border-h-gold/10 space-y-10">
+                    <h4 class="text-2xl font-serif text-h-pearl italic text-center">Request a Mandate Consultation</h4>
+                    <form class="space-y-6">
+                        <input type="text" placeholder="FULL NAME" class="w-full bg-transparent border-b border-h-gold/20 py-4 text-[10px] tracking-widest text-white outline-none focus:border-h-gold transition-all">
+                        <input type="email" placeholder="OFFICIAL EMAIL" class="w-full bg-transparent border-b border-h-gold/20 py-4 text-[10px] tracking-widest text-white outline-none focus:border-h-gold transition-all">
+                        <select class="w-full bg-transparent border-b border-h-gold/20 py-4 text-[10px] tracking-widest text-h-gold outline-none appearance-none">
+                            <option>Investment Range: $10M - $50M</option>
+                            <option>Investment Range: $50M - $100M</option>
+                            <option>Investment Range: Institutional / Sovereign</option>
+                        </select>
+                        <button class="w-full btn-atelier border-h-gold text-h-gold hover:text-white mt-8">Submit Mandate</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<style>
+    /* Registry Grid Customization */
+    @media (min-width: 1024px) {
+        .lg\:col-span-4:nth-child(even) {
+            margin-top: 10rem;
+        }
+    }
+
+    /* Select Reset for Safari/Chrome */
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23C5A059'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.5rem center;
+        background-size: 1em;
+    }
+</style>
+{% endblock %}

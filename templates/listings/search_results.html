@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SEARCH REGISTRY | HERITAGE Private Office{% endblock %}
+
+{% block content %}
+<section class="min-h-screen pt-48 pb-20 bg-h-pearl relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-1/3 h-screen bg-h-stone/5 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
+
+    <div class="container mx-auto px-10 relative z-10">
+        <div class="max-w-4xl mb-20 animate__animated animate__fadeIn">
+            <h4 class="text-h-gold text-[10px] tracking-[0.5em] uppercase font-bold mb-4">Registry Query</h4>
+            <h1 class="text-5xl md:text-7xl font-serif italic text-h-obsidian mb-8">
+                Results for <span class="text-h-gold">"{{ query }}"</span>
+            </h1>
+            
+            <form action="{% url 'listings:search' %}" method="GET" class="relative max-w-2xl group">
+                <input type="text" name="q" value="{{ query }}" placeholder="Refine Search Protocol..." 
+                       class="auth-input text-xl py-6 pr-12 group-hover:border-h-gold transition-all duration-500">
+                <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 text-h-gold hover:text-h-obsidian transition-colors">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+            
+            <aside class="lg:col-span-3 space-y-12 animate__animated animate__fadeInLeft">
+                <div>
+                    <h5 class="text-[9px] tracking-[0.4em] uppercase font-bold text-h-obsidian mb-6 pb-2 border-b border-h-stone/30">Filters</h5>
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-3 cursor-none group">
+                            <div class="w-4 h-4 border border-h-gold rounded-full flex items-center justify-center group-hover:bg-h-gold/10 transition-all">
+                                <div class="w-1.5 h-1.5 bg-h-gold rounded-full opacity-0 group-hover:opacity-100"></div>
+                            </div>
+                            <span class="text-[11px] uppercase tracking-widest text-h-obsidian/60">Off-Market Only</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-none group">
+                            <div class="w-4 h-4 border border-h-stone rounded-full group-hover:border-h-gold transition-all"></div>
+                            <span class="text-[11px] uppercase tracking-widest text-h-obsidian/60">Bespoke Advisory</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-h-obsidian p-8 text-white">
+                    <p class="text-[8px] tracking-[0.3em] text-h-gold uppercase font-bold mb-4">Secure Assistance</p>
+                    <p class="text-xs font-light italic leading-relaxed text-white/40 mb-6">
+                        Cannot find a specific asset in the public registry? Our Private Office handles confidential acquisitions.
+                    </p>
+                    <a href="mailto:vault@heritage.com" class="text-[9px] tracking-[0.2em] text-h-gold border-b border-h-gold/30 pb-1 hover:text-white hover:border-white transition-all">Contact Advisor</a>
+                </div>
+            </aside>
+
+            <div class="lg:col-span-9 space-y-12 animate__animated animate__fadeInUp">
+                {% if results %}
+                    {% for item in results %}
+                    <article class="group relative grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-b border-h-stone/20 pb-12 transition-all hover:border-h-gold/40">
+                        <div class="overflow-hidden aspect-[4/3] bg-h-stone/20 relative">
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}" 
+                                 class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-h-obsidian/20 group-hover:bg-transparent transition-all duration-700"></div>
+                        </div>
+
+                        <div class="md:col-span-2 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-[9px] tracking-[0.3em] text-h-gold font-bold uppercase">{{ item.location }}</span>
+                                    <h3 class="text-3xl font-serif text-h-obsidian group-hover:italic transition-all duration-500">{{ item.title }}</h3>
+                                </div>
+                                <span class="text-xs font-light tracking-widest text-h-stone italic">{{ item.reference_id }}</span>
+                            </div>
+                            
+                            <p class="text-sm text-h-obsidian/60 font-light leading-relaxed max-w-xl">
+                                {{ item.description|truncatewords:30 }}
+                            </p>
+
+                            <div class="pt-4 flex items-center gap-10">
+                                <a href="{{ item.get_absolute_url }}" class="btn-atelier">
+                                    View Protocol
+                                </a>
+                                <span class="text-sm font-serif italic text-h-gold">{{ item.price_label }}</span>
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                {% else %}
+                    <div class="py-20 text-center border border-dashed border-h-stone/50">
+                        <i class="fa-solid fa-shield-halved text-h-stone/30 text-4xl mb-6"></i>
+                        <p class="text-h-obsidian font-serif italic text-xl">No assets found matching this encryption key.</p>
+                        <p class="text-[10px] tracking-widest text-h-stone uppercase mt-4">Broaden your parameters or contact an advisor.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Custom override for this page to handle the gold underline on the refined search input */
+    .auth-input:focus {
+        border-bottom: 1px solid #C5A059 !important;
+    }
+</style>
+{% endblock %}

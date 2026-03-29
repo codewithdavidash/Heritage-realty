@@ -1,0 +1,248 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <title>{% block title %}HERITAGE | Global Private Estates & Wealth Advisory{% endblock %}</title>
+    <meta name="description" content="Exclusive access to off-market global real estate and bespoke wealth preservation services.">
+    <meta name="keywords" content="Luxury Real Estate, Private Office, Wealth Management, Off-market listings">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'h-gold': '#C5A059', 'h-gold-dark': '#9A7B42',
+                        'h-burgundy': '#4A0404', 'h-pearl': '#FDFCFB',
+                        'h-obsidian': '#1A1A1A', 'h-stone': '#D1CDC7',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['Cinzel', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply bg-h-pearl text-h-obsidian font-sans selection:bg-h-gold selection:text-white; cursor: none; overflow-x: hidden; }
+            h1, h2, h3 { @apply font-serif; }
+            ::-webkit-scrollbar { width: 3px; }
+            ::-webkit-scrollbar-track { @apply bg-h-obsidian; }
+            ::-webkit-scrollbar-thumb { @apply bg-h-gold; }
+        }
+
+        @layer components {
+            .btn-atelier { @apply relative overflow-hidden border border-h-gold px-10 py-4 text-[10px] tracking-[0.4em] uppercase font-semibold transition-all duration-700 hover:text-white z-10; }
+            .btn-atelier::before { content: ''; @apply absolute inset-0 bg-h-gold -translate-x-full transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]; z-index: -1; }
+            .btn-atelier:hover::before { @apply translate-x-0; }
+            
+            .nav-link { @apply text-[9px] tracking-[0.4em] uppercase font-bold text-h-obsidian/60 hover:text-h-gold transition-all relative py-2; }
+            .nav-link::after { content: ''; @apply absolute bottom-0 left-0 w-0 h-[1px] bg-h-gold transition-all duration-500; }
+            .nav-link:hover::after { @apply w-full; }
+
+            .auth-input { @apply w-full bg-transparent border-b border-h-stone py-4 outline-none focus:border-h-gold transition-all font-light text-sm placeholder:text-h-stone/50; }
+            
+            #luxury-cursor { @apply fixed w-2 h-2 bg-h-gold rounded-full pointer-events-none z-[9999] transition-transform duration-75 ease-out; mix-blend-mode: difference; }
+            #luxury-cursor-follower { @apply fixed w-8 h-8 border border-h-gold/30 rounded-full pointer-events-none z-[9998] transition-all duration-300 ease-out; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader" class="fixed inset-0 bg-h-obsidian z-[10000] flex flex-col items-center justify-center">
+        <div class="relative overflow-hidden mb-4">
+            <span class="block font-display text-h-gold text-3xl tracking-[1.2em] animate__animated animate__fadeInUp">HERITAGE</span>
+        </div>
+        <div class="w-32 h-[1px] bg-h-gold/10 relative overflow-hidden">
+            <div id="loader-bar" class="absolute inset-0 bg-h-gold w-0 transition-all duration-1000"></div>
+        </div>
+    </div>
+
+    <div id="luxury-cursor"></div>
+    <div id="luxury-cursor-follower"></div>
+
+    {% if messages %}
+    <div class="fixed top-32 right-10 z-[1000] space-y-4 pointer-events-none">
+        {% for message in messages %}
+        <div class="animate__animated animate__fadeInRight bg-white border-l-2 border-h-gold p-6 shadow-2xl flex items-center gap-6 min-w-[300px] pointer-events-auto">
+            <div class="text-h-gold"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+                <p class="text-[8px] uppercase tracking-widest text-h-gold font-bold">Protocol Alert</p>
+                <p class="text-[11px] text-h-obsidian font-medium">{{ message }}</p>
+            </div>
+            <button onclick="this.parentElement.remove()" class="ml-auto text-h-stone hover:text-h-burgundy"><i class="fa-solid fa-xmark text-[10px]"></i></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div id="mega-menu" class="fixed inset-0 bg-h-obsidian z-[90] opacity-0 pointer-events-none transition-all duration-1000 flex items-center">
+        <div class="container mx-auto px-10 grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <nav class="flex flex-col space-y-6">
+                <a href="{% url 'listings:index' %}" class="menu-item text-5xl md:text-7xl font-serif italic text-white/10 hover:text-h-gold transition-all" data-img="{% static 'img/menu-1.jpg' %}">The Estate</a>
+                <a href="{% url 'listings:listings' %}" class="menu-item text-5xl md:text-7xl font-serif italic text-white/10 hover:text-h-gold transition-all">Registry</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'listings:dashboard' %}" class="menu-item text-5xl md:text-7xl font-serif italic text-white/10 hover:text-h-gold transition-all">The Vault</a>
+                    <a href="{% url 'listings:logout' %}" class="menu-item text-5xl md:text-7xl font-serif italic text-h-burgundy/40 hover:text-h-burgundy transition-all">Terminate</a>
+                {% else %}
+                    <a href="{% url 'listings:login' %}" class="menu-item text-5xl md:text-7xl font-serif italic text-white/10 hover:text-h-gold transition-all">Access</a>
+                {% endif %}
+            </nav>
+            <div class="hidden lg:block border-l border-white/5 pl-20 space-y-10">
+                <h4 class="text-h-gold text-[10px] tracking-[0.5em] uppercase">Intelligence Node</h4>
+                <div class="text-white/30 space-y-4 font-light italic">
+                    <p>Current Node: Mayfair-Alpha-01</p>
+                    <p>Encryption: AES-256 Sovereign Grade</p>
+                    <p>Last Sync: {% now "H:i" %} GMT</p>
+                </div>
+                <button id="close-menu" class="btn-atelier text-white border-white/20 hover:border-h-gold">Close Portal</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="fixed top-0 w-full z-50 px-10 py-10 transition-all duration-700" id="header">
+        <div class="max-w-[1900px] mx-auto flex items-center justify-between">
+            <a href="{% url 'listings:index' %}" class="flex flex-col items-center">
+                <span class="font-display text-2xl tracking-[0.8em] text-h-obsidian">HERITAGE</span>
+                <span class="text-[7px] tracking-[1.2em] text-h-gold mt-1 font-bold">PRIVATE OFFICE</span>
+            </a>
+
+            <div class="flex items-center gap-12">
+                <nav class="hidden xl:flex items-center gap-10">
+                    <a href="{% url 'listings:listings' %}" class="nav-link">Registry</a>
+                    <a href="{% url 'listings:search' %}" class="nav-link">Search</a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'listings:dashboard' %}" class="nav-link text-h-gold">Dashboard</a>
+                    {% else %}
+                        <a href="{% url 'listings:login' %}" class="nav-link">Portal</a>
+                    {% endif %}
+                </nav>
+                
+                <div class="h-6 w-[1px] bg-h-stone/30"></div>
+                
+                <button id="menu-trigger" class="flex items-center gap-4 group">
+                    <span class="text-[9px] tracking-[0.5em] uppercase font-bold group-hover:text-h-gold transition-colors">Protocol</span>
+                    <div class="flex flex-col gap-1.5">
+                        <div class="w-8 h-[1px] bg-h-obsidian group-hover:w-12 transition-all duration-500"></div>
+                        <div class="w-12 h-[1px] bg-h-obsidian group-hover:w-8 transition-all duration-500"></div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="bg-h-obsidian text-white pt-32 pb-10">
+        <div class="max-w-7xl mx-auto px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-20 border-b border-white/5 pb-20 mb-10">
+                <div class="lg:col-span-2 space-y-10">
+                    <h3 class="text-4xl font-serif italic text-h-gold">Legacy of Discretion.</h3>
+                    <p class="text-white/40 max-w-md font-light leading-relaxed">
+                        Since 1924, Heritage has served as the silent hand behind the world's most significant private acquisitions. We provide institutional-grade security for personal-grade assets.
+                    </p>
+                    <div class="flex gap-8">
+                        <a href="#" class="text-xs tracking-widest text-h-gold-dark hover:text-h-gold">INSTAGRAM</a>
+                        <a href="#" class="text-xs tracking-widest text-h-gold-dark hover:text-h-gold">LINKEDIN</a>
+                        <a href="#" class="text-xs tracking-widest text-h-gold-dark hover:text-h-gold">VIMEO</a>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <p class="text-h-gold text-[10px] tracking-widest uppercase font-bold">Global Presence</p>
+                    <ul class="space-y-4 text-sm text-white/30 font-light italic">
+                        <li>London, Mayfair HQ</li>
+                        <li>St. Moritz, Alpine Branch</li>
+                        <li>Dubai, DIFC Office</li>
+                    </ul>
+                </div>
+                <div class="space-y-6">
+                    <p class="text-h-gold text-[10px] tracking-widest uppercase font-bold">Secure Access</p>
+                    <p class="text-xs text-white/20 uppercase tracking-[0.3em]">Institutional Inquiries Only</p>
+                    <a href="mailto:vault@heritage.com" class="block text-lg font-serif italic hover:text-h-gold transition-all">vault@heritage.com</a>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-[9px] tracking-[0.4em] text-white/10 uppercase">
+                <p>&copy; 2026 HERITAGE GLOBAL. SYSTEM VERSION 5.0.3 AURELIUS.</p>
+                <div class="flex items-center gap-6">
+                    <span class="text-h-gold/30">LHR NODE ACTIVE</span>
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // System Initializer
+        window.addEventListener('load', () => {
+            const bar = document.getElementById('loader-bar');
+            bar.style.width = '100%';
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('animate__animated', 'animate__fadeOut');
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 1000);
+            }, 800);
+        });
+
+        // Luxury Cursor Logic
+        const curs = document.getElementById('luxury-cursor');
+        const foll = document.getElementById('luxury-cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            curs.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+            foll.style.transform = `translate3d(${e.clientX - 14}px, ${e.clientY - 14}px, 0)`;
+        });
+
+        // Interactive states
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => foll.style.transform += ' scale(2)');
+            el.addEventListener('mouseleave', () => foll.style.transform = foll.style.transform.replace(' scale(2)', ''));
+        });
+
+        // Header Transformation
+        window.addEventListener('scroll', () => {
+            const h = document.getElementById('header');
+            if (window.scrollY > 50) {
+                h.classList.add('bg-h-pearl/90', 'backdrop-blur-md', 'py-6', 'shadow-2xl');
+                h.classList.remove('py-10');
+            } else {
+                h.classList.remove('bg-h-pearl/90', 'backdrop-blur-md', 'py-6', 'shadow-2xl');
+                h.classList.add('py-10');
+            }
+        });
+
+        // Mega Menu Protocol
+        const menu = document.getElementById('mega-menu');
+        const trigger = document.getElementById('menu-trigger');
+        const closer = document.getElementById('close-menu');
+
+        trigger.addEventListener('click', () => {
+            menu.classList.remove('pointer-events-none', 'opacity-0');
+            menu.classList.add('opacity-100', 'pointer-events-auto');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closer.addEventListener('click', () => {
+            menu.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'auto';
+        });
+
+    </script>
+</body>
+</html>

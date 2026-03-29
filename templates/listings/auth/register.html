@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MEMBERSHIP INQUIRY | SAMS V5.0 SECURE REGISTRY{% endblock %}
+
+{% block content %}
+<section class="relative min-h-screen pt-32 pb-20 flex items-center justify-center bg-h-pearl overflow-hidden">
+    
+    <div class="absolute inset-0 z-0">
+        <div class="absolute top-0 right-0 w-[50%] h-full bg-h-obsidian/5 -skew-x-12 translate-x-20"></div>
+        <div class="absolute top-1/2 left-10 w-64 h-64 bg-h-gold/10 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-4xl px-6">
+        
+        <div class="text-center mb-16 animate__animated animate__fadeIn">
+            <h2 class="text-[10px] tracking-[0.6em] uppercase font-bold text-h-gold mb-6">Access Authorization</h2>
+            <h1 class="text-5xl md:text-6xl font-serif italic text-h-obsidian">Request Credentials.</h1>
+            <div class="mt-8 flex justify-center items-center gap-4">
+                <div class="h-[1px] w-12 bg-h-stone"></div>
+                <p class="text-[9px] uppercase tracking-[0.4em] text-h-obsidian/40">Heritage Private Collective Entry</p>
+                <div class="h-[1px] w-12 bg-h-stone"></div>
+            </div>
+        </div>
+
+        <div class="bg-white shadow-2xl border border-h-stone/20 p-8 md:p-16 relative overflow-hidden">
+            
+            <div class="absolute top-0 right-0 w-24 h-24 overflow-hidden">
+                <div class="absolute top-[-45px] right-[-45px] w-24 h-24 bg-h-gold rotate-45 opacity-10"></div>
+            </div>
+
+            <form method="POST" action="{% url 'listings:register' %}" class="space-y-12">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                    
+                    {% for field in form %}
+                    <div class="group relative flex flex-col">
+                        <div class="flex justify-between items-end mb-2">
+                            <label class="text-[9px] uppercase tracking-[0.3em] text-h-obsidian/60 group-focus-within:text-h-gold transition-colors font-bold">
+                                {{ field.label }}
+                            </label>
+                            {% if field.help_text %}
+                            <span class="text-[8px] text-h-stone italic group-hover:text-h-gold/60 transition-colors uppercase">
+                                [Required]
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="relative">
+                            {{ field }}
+                            <div class="absolute bottom-0 left-0 w-full h-[1px] bg-h-stone/30"></div>
+                            <div class="absolute bottom-0 left-0 w-0 h-[1px] bg-h-gold group-focus-within:w-full transition-all duration-700"></div>
+                        </div>
+
+                        {% if field.errors %}
+                        <div class="mt-2 animate__animated animate__headShake">
+                            <p class="text-[9px] text-h-burgundy uppercase tracking-widest font-bold">
+                                {{ field.errors.0 }}
+                            </p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="bg-h-pearl p-6 border border-h-stone/10 space-y-4">
+                    <div class="flex gap-4">
+                        <input type="checkbox" required class="mt-1 accent-h-gold">
+                        <p class="text-[9px] text-h-obsidian/50 leading-loose uppercase tracking-widest">
+                            I acknowledge that all registry data is confidential. By requesting access, I consent to institutional identity verification and agree to the 
+                            <a href="#" class="text-h-gold hover:text-h-burgundy transition-colors underline">Terms of Discretion</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center pt-6 space-y-8">
+                    <button type="submit" class="btn-atelier min-w-[300px]">
+                        Submit Infiltration Request
+                    </button>
+                    
+                    <a href="{% url 'listings:login' %}" class="group flex items-center gap-4">
+                        <span class="text-[9px] uppercase tracking-[0.4em] text-h-obsidian/40 group-hover:text-h-gold transition-all">Existing Clearance?</span>
+                        <div class="w-8 h-[1px] bg-h-stone/30 group-hover:bg-h-gold transition-all"></div>
+                        <span class="text-[9px] uppercase tracking-[0.4em] text-h-obsidian font-bold">Access Portal</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="mt-12 flex justify-between items-center opacity-20">
+            <span class="text-[8px] tracking-[0.5em] uppercase italic">Node: SAMS-7-Registry</span>
+            <div class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-h-gold"></div>
+                <span class="text-[8px] tracking-[0.5em] uppercase font-bold">Verified Uplink</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Targeting the Django-rendered form inputs specifically */
+    form input[type="text"], 
+    form input[type="password"], 
+    form input[type="email"],
+    form input[type="number"] {
+        @apply w-full bg-transparent py-4 outline-none text-sm font-light tracking-[0.1em] text-h-obsidian transition-all;
+    }
+
+    form input::placeholder {
+        @apply text-h-stone/40 text-[10px] uppercase tracking-[0.3em];
+    }
+</style>
+
+<script>
+    // Subtle parallax for the background shape
+    document.addEventListener('mousemove', (e) => {
+        const shape = document.querySelector('.bg-h-obsidian\\/5');
+        const x = (window.innerWidth - e.pageX) / 50;
+        const y = (window.innerHeight - e.pageY) / 50;
+        shape.style.transform = `translateX(${x}px) translateY(${y}px) skewX(-12deg)`;
+    });
+</script>
+{% endblock %}

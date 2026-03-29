@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}EXECUTIVE DASHBOARD | SAMS V5.0{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen bg-h-pearl pt-20">
+    
+    <aside class="hidden lg:flex flex-col w-80 bg-h-obsidian text-white p-10 fixed h-full z-20">
+        <div class="mb-12">
+            <h2 class="text-[10px] tracking-[0.5em] uppercase text-h-gold font-bold mb-2">Vault Operator</h2>
+            <p class="text-xl font-serif italic">{{ user.username|default:"Partner.Admin" }}</p>
+        </div>
+
+        <nav class="flex-1 space-y-8">
+            <div class="space-y-4">
+                <span class="text-[8px] tracking-[0.3em] text-white/30 uppercase font-bold">Market Oversight</span>
+                <a href="{% url 'listings:dashboard' %}" class="flex items-center gap-4 text-h-gold group">
+                    <div class="w-1.5 h-1.5 rounded-full bg-h-gold"></div>
+                    <span class="text-xs uppercase tracking-widest group-hover:translate-x-2 transition-transform">Overview</span>
+                </a>
+                <a href="{% url 'listings:listings' %}" class="flex items-center gap-4 text-white/60 hover:text-white transition-colors group">
+                    <div class="w-1.5 h-1.5 rounded-full bg-transparent group-hover:bg-h-gold transition-colors"></div>
+                    <span class="text-xs uppercase tracking-widest group-hover:translate-x-2 transition-transform">Live Registry</span>
+                </a>
+            </div>
+
+            <div class="space-y-4 pt-8 border-t border-white/5">
+                <span class="text-[8px] tracking-[0.3em] text-white/30 uppercase font-bold">Asset Operations</span>
+                <a href="{% url 'listings:create_asset' %}" class="flex items-center gap-4 text-white/60 hover:text-white transition-colors group">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                    <span class="text-xs uppercase tracking-widest group-hover:translate-x-2 transition-transform">Acquire Asset</span>
+                </a>
+                <a href="{% url 'listings:export_leads' %}" class="flex items-center gap-4 text-white/60 hover:text-white transition-colors group">
+                    <i class="fa-solid fa-file-export text-[10px]"></i>
+                    <span class="text-xs uppercase tracking-widest group-hover:translate-x-2 transition-transform">Export Intel</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="pt-10">
+            <a href="{% url 'listings:logout' %}" class="text-[9px] uppercase tracking-[0.4em] text-h-burgundy font-bold hover:brightness-125">
+                Terminate Session
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 lg:ml-80 p-8 md:p-12 lg:p-16">
+        
+        <header class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <div class="animate__animated animate__fadeInLeft">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-h-gold animate-pulse"></span>
+                    <span class="text-[9px] tracking-[0.5em] uppercase text-h-stone">System Live // Node 04</span>
+                </div>
+                <h1 class="text-4xl font-serif italic text-h-obsidian">Institutional Overview.</h1>
+            </div>
+            
+            <div class="flex gap-4 animate__animated animate__fadeInRight">
+                <div class="text-right px-6 border-r border-h-stone/20">
+                    <p class="text-[8px] uppercase tracking-widest text-h-stone mb-1">Portfolio Valuation</p>
+                    <p class="text-xl font-display text-h-obsidian">€14.2B</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-[8px] uppercase tracking-widest text-h-stone mb-1">Active Mandates</p>
+                    <p class="text-xl font-display text-h-obsidian">{{ listings.count|default:"0" }}</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="bg-white border border-h-stone/20 p-8 hover:border-h-gold transition-colors duration-500">
+                <i class="fa-solid fa-chart-line text-h-gold mb-6 block"></i>
+                <h3 class="text-[10px] uppercase tracking-[0.3em] text-h-stone mb-2">Market Velocity</h3>
+                <p class="text-2xl font-light text-h-obsidian">+12.4% <span class="text-[10px] text-green-600 font-bold ml-2">↑</span></p>
+            </div>
+            <div class="bg-white border border-h-stone/20 p-8 hover:border-h-gold transition-colors duration-500">
+                <i class="fa-solid fa-microchip text-h-gold mb-6 block"></i>
+                <h3 class="text-[10px] uppercase tracking-[0.3em] text-h-stone mb-2">AI Valuation Accuracy</h3>
+                <p class="text-2xl font-light text-h-obsidian">98.2%</p>
+            </div>
+            <div class="bg-white border border-h-stone/20 p-8 hover:border-h-gold transition-colors duration-500">
+                <i class="fa-solid fa-earth-europe text-h-gold mb-6 block"></i>
+                <h3 class="text-[10px] uppercase tracking-[0.3em] text-h-stone mb-2">Global Presence</h3>
+                <p class="text-2xl font-light text-h-obsidian">24 Nations</p>
+            </div>
+        </div>
+
+        <section class="bg-white border border-h-stone/20 overflow-hidden shadow-sm">
+            <div class="px-8 py-6 border-b border-h-stone/10 flex justify-between items-center bg-h-stone/5">
+                <h2 class="text-[10px] uppercase tracking-[0.4em] font-bold text-h-obsidian">Recent Asset Influx</h2>
+                <a href="{% url 'listings:listings' %}" class="text-[9px] uppercase tracking-widest text-h-gold border-b border-h-gold/30 pb-1">View All</a>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-h-pearl/50">
+                            <th class="px-8 py-4 text-[9px] uppercase tracking-widest text-h-stone font-bold">Asset Identifier</th>
+                            <th class="px-8 py-4 text-[9px] uppercase tracking-widest text-h-stone font-bold">Classification</th>
+                            <th class="px-8 py-4 text-[9px] uppercase tracking-widest text-h-stone font-bold">Valuation</th>
+                            <th class="px-8 py-4 text-[9px] uppercase tracking-widest text-h-stone font-bold text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-h-stone/10">
+                        {% for listing in listings|slice:":5" %}
+                        <tr class="hover:bg-h-pearl/30 transition-colors group">
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-h-stone/10 overflow-hidden">
+                                        <img src="{{ listing.photo_main.url }}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-h-obsidian tracking-wide">{{ listing.title }}</p>
+                                        <p class="text-[9px] text-h-stone uppercase">{{ listing.city }}, {{ listing.state }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6 text-[10px] uppercase tracking-widest text-h-stone">{{ listing.listing_type|default:"Estate" }}</td>
+                            <td class="px-8 py-6 text-xs font-display text-h-obsidian">€{{ listing.price|default:"TBD" }}</td>
+                            <td class="px-8 py-6 text-right space-x-4">
+                                <a href="{% url 'listings:update_asset' listing.id %}" class="text-[10px] uppercase text-h-stone hover:text-h-gold transition-colors">Edit</a>
+                                <a href="{% url 'listings:asset_detail' listing.id %}" class="text-[10px] uppercase text-h-gold font-bold">Dossier</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="px-8 py-20 text-center">
+                                <p class="text-[10px] uppercase tracking-[0.5em] text-h-stone italic">No assets currently registered in this node.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<style>
+    /* Custom Scrollbar for Sidebar */
+    aside::-webkit-scrollbar {
+        width: 3px;
+    }
+    aside::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    aside::-webkit-scrollbar-thumb {
+        background: rgba(197, 160, 89, 0.2);
+    }
+</style>
+{% endblock %}

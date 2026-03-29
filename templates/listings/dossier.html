@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}HERITAGE | Dossier: {{ listing.title }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen pt-32 pb-20 bg-h-pearl">
+    
+    <div class="max-w-[1400px] mx-auto px-10 mb-12 flex flex-col md:flex-row justify-between items-end border-b border-h-stone/20 pb-8 gap-6">
+        <div class="space-y-2">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-h-obsidian text-h-gold text-[8px] tracking-[0.3em] font-bold uppercase">Classification: {{ listing.asset_class }}</span>
+                {% if listing.is_off_market %}
+                <span class="px-3 py-1 border border-h-burgundy text-h-burgundy text-[8px] tracking-[0.3em] font-bold uppercase">Private Listing</span>
+                {% endif %}
+            </div>
+            <h1 class="font-display text-4xl md:text-5xl text-h-obsidian tracking-tight">{{ listing.title }}</h1>
+            <p class="font-serif italic text-h-stone text-lg">{{ listing.address }}, {{ listing.city }}</p>
+        </div>
+        
+        <div class="text-right">
+            <p class="text-[10px] tracking-[0.4em] text-h-stone uppercase mb-1">Valuation Guide</p>
+            <p class="font-display text-3xl text-h-gold">{{ listing.currency }} {{ listing.price|intcomma }}</p>
+        </div>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-10 grid grid-cols-1 lg:grid-cols-12 gap-16">
+        
+        <div class="lg:col-span-8 space-y-16">
+            
+            <div class="relative group overflow-hidden bg-h-obsidian aspect-[16/9]">
+                <img src="{{ listing.photo_main.url }}" alt="{{ listing.title }}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-[2s]">
+                <div class="absolute inset-0 bg-gradient-to-t from-h-obsidian/60 to-transparent"></div>
+                <div class="absolute bottom-8 left-8">
+                    <span class="text-white/50 text-[9px] tracking-[0.5em] uppercase font-bold italic">Primary Satellite Capture</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {% for item in listing.gallery.all %}
+                <div class="aspect-square overflow-hidden bg-h-stone/10 group cursor-none">
+                    <img src="{{ item.image.url }}" alt="{{ item.caption }}" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-10 border-y border-h-stone/10">
+                <div class="space-y-1">
+                    <p class="text-[9px] tracking-[0.3em] text-h-gold font-bold uppercase">Dimensions</p>
+                    <p class="font-serif text-xl italic text-h-obsidian">{{ listing.sqft|intcomma }} <span class="text-xs">sqft</span></p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-[9px] tracking-[0.3em] text-h-gold font-bold uppercase">Quarters</p>
+                    <p class="font-serif text-xl italic text-h-obsidian">{{ listing.bedrooms }} Bedrooms</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-[9px] tracking-[0.3em] text-h-gold font-bold uppercase">Facilities</p>
+                    <p class="font-serif text-xl italic text-h-obsidian">{{ listing.bathrooms }} Baths</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-[9px] tracking-[0.3em] text-h-gold font-bold uppercase">Land Mass</p>
+                    <p class="font-serif text-xl italic text-h-obsidian">{{ listing.lot_size }} Acres</p>
+                </div>
+            </div>
+
+            <div class="prose prose-slate max-w-none">
+                <h3 class="font-display text-xs tracking-[0.5em] text-h-obsidian uppercase mb-6">Asset Narrative</h3>
+                <div class="font-serif text-xl leading-relaxed text-h-obsidian/80 italic first-letter:text-5xl first-letter:font-display first-letter:mr-3 first-letter:float-left first-letter:text-h-gold">
+                    {{ listing.description|linebreaks }}
+                </div>
+            </div>
+
+            <div class="space-y-8 pt-10">
+                <h3 class="font-display text-xs tracking-[0.5em] text-h-obsidian uppercase">Features & Infrastructure</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    {% for amenity in listing.amenities.all %}
+                    <div class="flex items-center gap-4 p-4 border border-h-stone/10 hover:border-h-gold transition-colors duration-500">
+                        <div class="w-6 h-6 text-h-gold">
+                            {{ amenity.icon_svg|safe }}
+                        </div>
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-h-obsidian/60">{{ amenity.name }}</span>
+                    </div>
+                    {% empty %}
+                    <p class="text-[10px] text-h-stone italic uppercase tracking-widest">Standard Sovereign Features Apply</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-10">
+            
+            <div class="bg-h-obsidian p-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                </div>
+                
+                <h4 class="text-h-gold text-[9px] tracking-[0.4em] uppercase font-bold mb-8">Asset Custodian</h4>
+                
+                <div class="flex items-center gap-6 mb-8">
+                    <div class="w-20 h-20 rounded-full overflow-hidden border border-h-gold/30">
+                        <img src="{{ listing.realtor.photo.url }}" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="font-display text-lg text-h-pearl">{{ listing.realtor.name }}</p>
+                        <p class="text-[9px] tracking-[0.2em] text-h-gold uppercase font-bold">{{ listing.realtor.specialization }}</p>
+                        <p class="text-[8px] text-white/40 uppercase mt-1">Clearance Level {{ listing.realtor.clearance_level }}</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-4 pt-6 border-t border-white/5">
+                    <a href="tel:{{ listing.realtor.phone }}" class="flex items-center gap-4 text-xs font-light hover:text-h-gold transition-colors">
+                        <i class="fa-solid fa-phone-volume text-h-gold"></i> Secure Line: {{ listing.realtor.phone }}
+                    </a>
+                    <a href="mailto:{{ listing.realtor.email }}" class="flex items-center gap-4 text-xs font-light hover:text-h-gold transition-colors">
+                        <i class="fa-solid fa-shield-halved text-h-gold"></i> {{ listing.realtor.email }}
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white border border-h-stone/20 p-8 shadow-sm">
+                <h4 class="font-display text-xs tracking-[0.4em] text-h-obsidian uppercase mb-6">Inquiry Protocol</h4>
+                <form action="{% url 'listings:inquiry' listing_id=asset.id %}" method="POST" class="space-y-6">
+                    {% csrf_token %}
+                    <input type="hidden" name="listing_id" value="{{ listing.id }}">
+                    
+                    <div>
+                        <input type="text" name="name" required class="auth-input italic text-sm" placeholder="Your Identity">
+                    </div>
+                    <div>
+                        <input type="email" name="email" required class="auth-input italic text-sm" placeholder="Secure Email">
+                    </div>
+                    <div>
+                        <textarea name="message" rows="4" class="auth-input italic text-sm" placeholder="State your intent..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-atelier w-full bg-h-obsidian text-h-pearl hover:text-h-obsidian">
+                        Initialize Contact
+                    </button>
+                </form>
+            </div>
+
+            <div class="p-6 border-l-2 border-h-gold bg-h-stone/5">
+                <p class="text-[9px] tracking-[0.2em] text-h-gold font-bold uppercase mb-2">Protocol 12 Notice</p>
+                <p class="text-[10px] text-h-obsidian/60 italic leading-relaxed">
+                    By submitting this inquiry, you agree to Heritage Global's non-disclosure framework. Your IP address [{{ request.META.REMOTE_ADDR }}] has been logged for security audit purposes.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="fixed bottom-10 right-10 z-[80]">
+    <a href="#header" class="w-12 h-12 bg-white border border-h-stone/20 flex items-center justify-center text-h-gold hover:bg-h-obsidian hover:text-white transition-all duration-500 shadow-xl">
+        <i class="fa-solid fa-chevron-up"></i>
+    </a>
+</div>
+
+{% endblock %}
